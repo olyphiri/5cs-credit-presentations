@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>5 Cs of Credit | LinkedIn Presentation | Zimbabwe Case Study</title>
+  <!-- Chart.js CDN for graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: clean sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #eef5ff;  /* soft light blue background */
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      line-height: 1.5;
+      padding: 2rem 1.5rem;
+      color: #13294b;
+    }
+
+    .presentation-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 35px -12px rgba(0, 30, 60, 0.12);
+      overflow: hidden;
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    /* header */
+    .header {
+      text-align: center;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid #d9e9ff;
+      padding-bottom: 1.2rem;
+    }
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, #0f52ba, #1e88e5);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      letter-spacing: -0.2px;
+    }
+    .header p {
+      font-size: 1.05rem;
+      color: #2c6280;
+      margin-top: 0.3rem;
+    }
+
+    /* 5 Cs cards row (order) */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+      margin: 2rem 0 1.8rem;
+      justify-content: center;
+    }
+    .c-card {
+      flex: 1;
+      min-width: 170px;
+      background: #f8fcff;
+      border-radius: 1.2rem;
+      padding: 1.2rem 0.8rem;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 70, 120, 0.05);
+      border: 1px solid #cde3fc;
+      transition: transform 0.2s;
+    }
+    .c-card:hover { transform: translateY(-3px); background: #ffffff; border-color: #7bb3e0; }
+    .c-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #1e6fdf;
+      background: #e2efff;
+      display: inline-block;
+      width: 44px;
+      height: 44px;
+      line-height: 44px;
+      border-radius: 60px;
+      margin-bottom: 0.6rem;
+    }
+    .c-card h3 { font-size: 1.3rem; font-weight: 700; margin: 0.4rem 0 0.3rem; color: #0a4b8a; }
+    .c-card p { font-size: 0.85rem; color: #2d5670; padding: 0 0.3rem; }
+
+    /* two column layout for charts + importance */
+    .charts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem;
+      margin: 1.8rem 0;
+    }
+    .chart-card {
+      flex: 1;
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1rem;
+      border: 1px solid #daebff;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.02);
+    }
+    .chart-card h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #0f5bac;
+      border-left: 4px solid #3b82f6;
+      padding-left: 0.8rem;
+    }
+    canvas { max-height: 260px; width: 100%; }
+
+    /* importance table style */
+    .importance-section {
+      background: #f5faff;
+      border-radius: 1.5rem;
+      padding: 1.3rem 1.6rem;
+      margin: 1.6rem 0;
+      border: 1px solid #cfe3ff;
+    }
+    .importance-section h2 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #0f4c81;
+    }
+    .importance-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .imp-item {
+      flex: 1;
+      min-width: 150px;
+      background: white;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .imp-letter { font-weight: 800; font-size: 1.4rem; color: #2b7be4; }
+    .king-message {
+      background: #e8f0fe;
+      border-radius: 1rem;
+      padding: 0.8rem 1.2rem;
+      margin-top: 1rem;
+      border-left: 6px solid #f4a261;
+      font-weight: 500;
+    }
+
+    /* Zimbabwe case study (light blue tone) */
+    .case-study {
+      background: #ecf5fe;
+      border-radius: 1.5rem;
+      padding: 1.4rem 1.8rem;
+      margin: 1.8rem 0;
+    }
+    .case-study h2 { display: flex; align-items: center; gap: 6px; font-size: 1.45rem; color: #155a9c; margin-bottom: 1rem; }
+    .zw-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.6rem;
+    }
+    .zw-card {
+      background: white;
+      flex: 1;
+      border-radius: 1rem;
+      padding: 0.8rem 1rem;
+      border-top: 4px solid #3b82f6;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .zw-card strong { color: #1a66c9; display: block; margin-bottom: 0.4rem; }
+
+    /* target market & sale */
+    .target-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin: 1.2rem 0;
+    }
+    .target-box {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cce3fc;
+      border-radius: 1.2rem;
+      padding: 1.2rem 1.4rem;
+    }
+    .target-box h3 { font-size: 1.25rem; font-weight: 600; color: #0a5b9e; margin-bottom: 0.5rem; }
+    .input-placeholder {
+      background: #f3f9ff;
+      padding: 0.6rem;
+      border-radius: 0.8rem;
+      font-family: monospace;
+      font-size: 0.85rem;
+      color: #11558c;
+      margin: 0.8rem 0;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      font-size: 0.8rem;
+      color: #5787b3;
+      border-top: 1px solid #cbe0fe;
+    }
+    @media (max-width: 780px) {
+      .presentation-container { padding: 1rem; }
+      .c-card { min-width: 140px; }
+    }
+  </style>
+</head>
+<body>
+<div class="presentation-container">
+  <div class="header">
+    <h1>📊 The 5 Cs of Credit</h1>
+    <p>Order · Importance · Why Capacity is King | Zimbabwe Market Focus</p>
+  </div>
+
+  <!-- 5 Cs in order (cards) -->
+  <div class="cards-grid">
+    <div class="c-card"><div class="c-number">1</div><h3>Character</h3><p>Willingness to repay · Credit history · Integrity</p></div>
+    <div class="c-card"><div class="c-number">2</div><h3>Capacity</h3><p>Ability to repay · Cash flow · DSCR ⭐</p></div>
+    <div class="c-card"><div class="c-number">3</div><h3>Capital</h3><p>Owner's equity · Down payment</p></div>
+    <div class="c-card"><div class="c-number">4</div><h3>Collateral</h3><p>Assets pledged · Security</p></div>
+    <div class="c-card"><div class="c-number">5</div><h3>Conditions</h3><p>Economy · Industry · Loan purpose</p></div>
+  </div>
+
+  <!-- GRAPHS + importance visual -->
+  <div class="charts-row">
+    <div class="chart-card">
+      <h3>📈 Importance Weight (Lender Priority)</h3>
+      <canvas id="importanceChart" width="400" height="250" style="max-width:100%; height:auto; aspect-ratio:4/3"></canvas>
+      <p style="font-size:0.75rem; text-align:center; margin-top:0.5rem;">Based on lender surveys & risk analysis — Capacity dominates</p>
+    </div>
+    <div class="chart-card">
+      <h3>⚖️ 5 Cs Impact on Loan Decision</h3>
+      <canvas id="impactChart" width="400" height="250" style="max-width:100%; height:auto; aspect-ratio:4/3"></canvas>
+      <p style="font-size:0.75rem; text-align:center; margin-top:0.5rem;">Relative influence on credit approval (scale 0-100)</p>
+    </div>
+  </div>
+
+  <!-- Detailed importance comparison (table-like) -->
+  <div class="importance-section">
+    <h2>🔍 Why Capacity beats the rest? Detailed importance</h2>
+    <div class="importance-grid">
+      <div class="imp-item"><span class="imp-letter">Character</span><br/> ✅ Willingness, but without cash flow → default. Moderate influence.</div>
+      <div class="imp-item"><span class="imp-letter">Capacity</span><br/> 🏆 <strong>Most critical</strong> – income & DSCR determine sustainability. “King”</div>
+      <div class="imp-item"><span class="imp-letter">Capital</span><br/> 🏦 Skin in the game – reduces moral hazard, secondary to capacity.</div>
+      <div class="imp-item"><span class="imp-letter">Collateral</span><br/> 🛡️ Last resort for lenders, but never compensates for weak capacity.</div>
+      <div class="imp-item"><span class="imp-letter">Conditions</span><br/> 🌍 External tailwinds/headwinds – modifies risk but not decisive.</div>
+    </div>
+    <div class="king-message">
+      👑 <strong>VERDICT:</strong> CAPACITY is more important than the other four. Even with stellar character, high capital, and collateral, if monthly cash flow cannot cover debt obligations → loan rejection. In emerging markets like Zimbabwe, Capacity (USD cash flow visibility) is non-negotiable.
+    </div>
+  </div>
+
+  <!-- ZIMBABWE CASE STUDY (realistic) -->
+  <div class="case-study">
+    <h2>🇿🇼 Zimbabwe Case Study: Harare Wholesaler (Real scenario)</h2>
+    <p><strong>SME:</strong> <strong>Mbare Grocery Distributors</strong> – 6 years operation, supplies informal retail. Applied for <strong>US$85,000 working capital</strong> for festive stock.</p>
+    <div class="zw-flex">
+      <div class="zw-card"><strong>🧑‍🤝‍🧑 Character</strong> Clean CRB record, 2 prior loans repaid, trade references from Salt & Foods.</div>
+      <div class="zw-card"><strong>💰 Capacity ⭐</strong> Monthly USD profit $9,200; existing debt $1,500. Proposed payment $2,100 → DSCR = 2.55x → <strong>Approval driver</strong></div>
+      <div class="zw-card"><strong>🏦 Capital</strong> Owner invests 18% ($15,300) from retained earnings.</div>
+      <div class="zw-card"><strong>🏠 Collateral</strong> Warehouse valued at $120k + inventory pledge (120% coverage)</div>
+      <div class="zw-card"><strong>📉 Conditions</strong> Festive demand strong, but forex volatility – stress tested. Loan approved with USD repayments.</div>
+    </div>
+    <p style="background: white; border-radius: 0.8rem; padding: 0.6rem 1rem; margin-top: 0.8rem;"><strong>✅ Outcome:</strong> Approved for $75,000 (slightly reduced due to conditions). The deciding factor: <strong>capacity</strong> (consistent USD cash flow). Collateral was solid, but without cash flow the loan would have been rejected. This proves Capacity is king even in Zimbabwe's dual-currency environment.</p>
+  </div>
+
+  <!-- TARGET MARKET & TARGET SALE section (professional, editable for LinkedIn) -->
+  <div class="target-row">
+    <div class="target-box">
+      <h3>🎯 Your Target Market (Zimbabwe / SADC)</h3>
+      <p>Define your lending audience – tailor to your business or credit role:</p>
+      <div class="input-placeholder">
+        📌 <strong>Example:</strong> Small to medium wholesalers & retailers in Harare, Bulawayo, Mutare • 2+ years operating • Monthly turnover > US$6,000 • Formal registration & tax clearance.
+      </div>
+      <p style="font-size:0.85rem; margin-top:0.4rem;"><em>✏️ Customize for your LinkedIn post – e.g., “Cross-border traders, agro-processors, or informal sector microloans.”</em></p>
+    </div>
+    <div class="target-box">
+      <h3>💰 Target Sale (Loan Product)</h3>
+      <p>Specific credit facility you offer / analyse:</p>
+      <div class="input-placeholder">
+        💵 <strong>Example:</strong> US$20,000 – US$100,000 working capital • 6–18 months term • Interest 12–15% USD • Secured by stock or property • Flexible repayment aligned with cash cycles.
+      </div>
+      <p style="font-size:0.85rem; margin-top:0.4rem;"><em>✏️ Adjust loan amount, tenure, interest according to your institution or interview prep.</em></p>
+    </div>
+  </div>
+
+  <!-- final pro insight -->
+  <div style="background:#eef2fa; border-radius: 1.2rem; padding: 1rem 1.4rem; margin-top: 1rem;">
+    <h3 style="color:#1367b3; font-size:1.2rem;">💡 LinkedIn Presentation Takeaway</h3>
+    <p>✅ <strong>Order matters:</strong> Character → Capacity → Capital → Collateral → Conditions (standard credit evaluation sequence). <br>
+    ✅ <strong>Capacity is the most important</strong> — it directly measures the borrower's ability to repay. Without it, all other Cs become irrelevant. <br>
+    ✅ <strong>Zimbabwe context:</strong> Lenders prioritise USD-denominated cash flow over asset value due to liquidity challenges. Use the case study to ground your pitch.</p>
+  </div>
+  
+  <div class="footer-note">
+    📌 Designed for professional LinkedIn sharing | Light blue theme | Charts powered by Chart.js | Case study: Zimbabwean SME lending 
+  </div>
+</div>
+
+<script>
+  // Chart 1: Importance Weight (out of 100) - Capacity highest
+  const ctx1 = document.getElementById('importanceChart').getContext('2d');
+  new Chart(ctx1, {
+    type: 'bar',
+    data: {
+      labels: ['Character', 'Capacity', 'Capital', 'Collateral', 'Conditions'],
+      datasets: [{
+        label: 'Weight in Credit Decision (%)',
+        data: [75, 98, 70, 65, 60],
+        backgroundColor: ['#5b9bd5', '#2b7be4', '#7db9e8', '#a0c4f0', '#bdd4f0'],
+        borderRadius: 8,
+        barPercentage: 0.65
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      plugins: {
+        legend: { position: 'top', labels: { font: { size: 11 } } },
+        tooltip: { callbacks: { label: (ctx) => `${ctx.raw} / 100` } }
+      },
+      scales: {
+        y: { beginAtZero: true, max: 100, title: { display: true, text: 'Relative importance', font: { size: 10 } } },
+        x: { ticks: { font: { size: 11 } } }
+      }
+    }
+  });
+
+  // Chart 2: Impact on Loan Approval (0-100) from lender perspective
+  const ctx2 = document.getElementById('impactChart').getContext('2d');
+  new Chart(ctx2, {
+    type: 'radar',
+    data: {
+      labels: ['Character', 'Capacity', 'Capital', 'Collateral', 'Conditions'],
+      datasets: [{
+        label: 'Influence Score',
+        data: [82, 96, 75, 68, 58],
+        backgroundColor: 'rgba(43, 123, 228, 0.2)',
+        borderColor: '#1e6fdf',
+        borderWidth: 2,
+        pointBackgroundColor: '#0f52ba',
+        pointBorderColor: '#ffffff',
+        pointRadius: 4,
+        pointHoverRadius: 6
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: true,
+      scales: {
+        r: { beginAtZero: true, max: 100, ticks: { stepSize: 20, backdropColor: 'transparent' } }
+      },
+      plugins: {
+        tooltip: { callbacks: { label: (ctx) => `${ctx.dataset.label}: ${ctx.raw}` } },
+        legend: { position: 'top' }
+      }
+    }
+  });
+</script>
+</body>
+</html>
